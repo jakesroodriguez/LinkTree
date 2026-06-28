@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JRG Studio | Links Oficiales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --azul-marino: #1B365D;
+            --blanco-puro: #FFFFFF;
+            --gris-ceniza: #E1E8ED;
+            --negro-suave: #2C3E50;
+            --glass-bg: rgba(255, 255, 255, 0.45); 
+            --glass-border: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--blanco-puro);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: var(--negro-suave);
+            /* Fondo dinámico para el spotlight */
+            background-color: #f0f4f8;
+        }
+
+        /* SPOTLIGHT / GLOW que sigue al ratón */
+        .spotlight {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(
+                600px circle at var(--x, 50%) var(--y, 50%), 
+                rgba(27, 54, 93, 0.08), 
+                transparent 40%
+            );
+            transition: background 0.1s ease;
+        }
+
+        /* ESFERAS 3D - Móvil base */
+        .sphere {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 14s infinite ease-in-out alternate;
+            will-change: transform;
+        }
+
+        .sphere-1 { 
+            width: 340px; height: 340px; 
+            top: -8%; left: -8%; 
+            background: radial-gradient(circle at 35% 35%, #4A6FA5 0%, var(--azul-marino) 70%, #0D1B2A 100%);
+            box-shadow: 20px 30px 60px rgba(27, 54, 93, 0.25), inset -10px -10px 30px rgba(0,0,0,0.5);
+            animation-duration: 18s; 
+        }
+
+        .sphere-2 { 
+            width: 280px; height: 280px; 
+            bottom: -6%; right: -6%; 
+            background: radial-gradient(circle at 35% 35%, #5D768D 0%, var(--negro-suave) 70%, #161F29 100%);
+            box-shadow: 20px 30px 60px rgba(44, 62, 80, 0.2), inset -10px -10px 30px rgba(0,0,0,0.6);
+            animation-duration: 14s; animation-delay: -3s; 
+        }
+
+        .sphere-3 { 
+            width: 130px; height: 130px; 
+            top: 45%; left: 82%; 
+            background: radial-gradient(circle at 35% 35%, #5D768D 0%, var(--azul-marino) 80%);
+            box-shadow: 10px 15px 30px rgba(27, 54, 93, 0.15), inset -5px -5px 15px rgba(0,0,0,0.4);
+            animation-duration: 11s; animation-delay: -6s; 
+        }
+
+        .sphere-4 {
+            width: 90px; height: 90px;
+            bottom: 35%; left: -2%;
+            background: radial-gradient(circle at 35% 35%, #4A6FA5 0%, var(--negro-suave) 90%);
+            box-shadow: 10px 15px 30px rgba(44, 62, 80, 0.1);
+            animation-duration: 16s; animation-delay: -1s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-35px) rotate(8deg) scale(1.04); }
+            100% { transform: translateY(25px) rotate(-8deg) scale(0.96); }
+        }
+
+        /* CONTENEDOR PRINCIPAL - Glassmorphism */
+        .glass-container {
+            width: 92%;
+            max-width: 420px;
+            padding: 45px 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(27, 54, 93, 0.12), inset 0 0 0 1px rgba(255,255,255,0.6);
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.96) translateY(20px);
+            animation: containerEntry 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            /* Para el Tilt 3D */
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.1s ease-out;
+            position: relative;
+        }
+
+        @keyframes containerEntry {
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Capa interior para el Tilt (evita que los textos se deformen) */
+        .glass-inner {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        .profile {
+            margin-bottom: 35px;
+            position: relative;
+            transform: translateZ(40px); /* Sale del plano en 3D */
+        }
+
+        .avatar-wrapper {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+            position: relative;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--blanco-puro), var(--gris-ceniza));
+            box-shadow: 0 15px 35px rgba(27, 54, 93, 0.12);
+            animation: levitate 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes levitate {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--blanco-puro);
+            background-color: var(--blanco-puro);
+        }
+
+        .badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            background: var(--azul-marino);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--blanco-puro);
+            box-shadow: 0 5px 15px rgba(27, 54, 93, 0.3);
+            color: var(--blanco-puro);
+            font-size: 14px;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 1s;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        @keyframes popIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            color: var(--azul-marino);
+        }
+
+        p.bio {
+            color: var(--negro-suave);
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform: translateZ(30px); /* Botones con profundidad */
+        }
+
+        .btn-glass {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--blanco-puro);
+            border-radius: 20px;
+            color: var(--negro-suave);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glass:nth-child(1) { animation: slideUp 0.6s ease forwards 0.3s; }
+        .btn-glass:nth-child(2) { animation: slideUp 0.6s ease forwards 0.4s; }
+        .btn-glass:nth-child(3) { animation: slideUp 0.6s ease forwards 0.5s; }
+        .btn-glass:nth-child(4) { animation: slideUp 0.6s ease forwards 0.6s; }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.9), transparent);
+            transition: all 0.6s;
+            z-index: 1;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-6px) scale(1.02);
+            background: var(--azul-marino);
+            border-color: var(--azul-marino);
+            color: var(--blanco-puro);
+            box-shadow: 0 20px 40px rgba(27, 54, 93, 0.25);
+        }
+
+        .btn-glass:hover::before {
+            left: 100%;
+        }
+
+        .btn-glass i.icon-left {
+            font-size: 20px;
+            color: var(--azul-marino);
+            width: 35px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-glass:hover i.icon-left {
+            color: var(--blanco-puro);
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        .btn-glass span {
+            flex-grow: 1;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-glass i.icon-right {
+            font-size: 14px;
+            color: rgba(44, 62, 80, 0.4);
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-glass:hover i.icon-right {
+            color: var(--blanco-puro);
+            transform: translateX(4px);
+        }
+
+        footer {
+            margin-top: 35px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--negro-suave);
+            opacity: 0.5;
+            animation: slideUp 0.6s ease forwards 0.8s;
+            opacity: 0;
+        }
+
+        /* ============================================
+           RESPONSIVE DESKTOP - AQUÍ ES DONDE CRECE
+           ============================================ */
+        @media (min-width: 768px) {
+            .glass-container {
+                max-width: 680px;
+                padding: 60px 55px;
+                border-radius: 48px;
+            }
+
+            .avatar-wrapper {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 28px;
+            }
+
+            .badge {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                bottom: 4px;
+                right: 4px;
+            }
+
+            h1 {
+                font-size: 36px;
+                margin-bottom: 10px;
+            }
+
+            p.bio {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .links {
+                gap: 22px;
+            }
+
+            .btn-glass {
+                padding: 24px 32px;
+                font-size: 18px;
+                border-radius: 24px;
+            }
+
+            .btn-glass i.icon-left {
+                font-size: 24px;
+                width: 45px;
+            }
+
+            .btn-glass i.icon-right {
+                font-size: 16px;
+            }
+
+            footer {
+                margin-top: 45px;
+                font-size: 14px;
+            }
+
+            /* Esferas más grandes y mejor distribuidas en Desktop */
+            .sphere-1 { 
+                width: 500px; height: 500px; 
+                top: -12%; left: -10%; 
+            }
+            .sphere-2 { 
+                width: 420px; height: 420px; 
+                bottom: -10%; right: -8%; 
+            }
+            .sphere-3 { 
+                width: 200px; height: 200px; 
+                top: 40%; left: 85%; 
+            }
+            .sphere-4 {
+                width: 140px; height: 140px;
+                bottom: 30%; left: -3%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SPOTLIGHT DE FONDO -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- ESFERAS 3D -->
+    <div class="sphere sphere-1"></div>
+    <div class="sphere sphere-2"></div>
+    <div class="sphere sphere-3"></div>
+    <div class="sphere sphere-4"></div>
+
+    <div class="glass-container" id="tiltCard">
+        <div class="glass-inner" id="tiltInner">
+            
+            <div class="profile">
+                <div class="avatar-wrapper">
+                    <img src="https://cdn3.me-qr.com/constructor/user/1728297/1782673531.png" alt="JRG Studio">
+                    <div class="badge"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <h1>JRG Studio</h1>
+                <p class="bio">Web Developer & Automation</p>
+            </div>
+
+            <div class="links">
+                <a href="https://jrgestudio.com/" target="_blank" class="btn-glass">
+                    <i class="fa-solid fa-layer-group icon-left"></i>
+                    <span>Ver Proyectos</span>
+                    <i class="fa-solid fa-chevron-right icon-right"></i>
+                </a>
+
+                <a href="https://share.google/6YKFbh1o2kZaZjp8W" target="_blank" class="btn-glass">
+                    <i class="fa-brands fa-google icon-left"></i>
+                    <span>Perfil de Empresa</span>
+                    <i class="fa-solid fa-chevron-right icon-right"></i>
+                </a>
+
+                <a href="https://wa.me/34613448185" target="_blank" class="btn-glass">
+                    <i class="fa-brands fa-whatsapp icon-left"></i>
+                    <span>Hablemos por WhatsApp</span>
+                    <i class="fa-solid fa-chevron-right icon-right"></i>
+                </a>
+
+                <a href="https://www.instagram.com/jakesroodriguez/" target="_blank" class="btn-glass">
+                    <i class="fa-brands fa-instagram icon-left"></i>
+                    <span>Nuestro Instagram</span>
+                    <i class="fa-solid fa-chevron-right icon-right"></i>
+                </a>
+            </div>
+
+            <footer>
+                © 2026 JRG Studio
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        /* ============================================
+           TILT 3D + SPOTLIGHT (SOLO DESKTOP)
+           ============================================ */
+        const card = document.getElementById('tiltCard');
+        const inner = document.getElementById('tiltInner');
+        const spotlight = document.getElementById('spotlight');
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+        if (!isTouchDevice) {
+            // --- TILT 3D ---
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                // Calcular rotación (-12 a 12 grados)
+                const rotateX = ((y / h) - 0.5) * -24;
+                const rotateY = ((x / w) - 0.5) * 24;
+
+                // Aplicar a la tarjeta
+                card.style.transform = `scale(1) translateY(0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                
+                // Mover ligeramente el contenido interior en contra para efecto parallax
+                inner.style.transform = `translateX(${rotateY * -0.8}px) translateY(${rotateX * -0.8}px)`;
+
+                // --- SPOTLIGHT ---
+                spotlight.style.setProperty('--x', x + 'px');
+                spotlight.style.setProperty('--y', y + 'px');
+            });
+
+            // Reset al salir
+            document.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1) translateY(0) rotateX(0) rotateY(0)';
+                inner.style.transform = 'translateX(0) translateY(0)';
+            });
+        } else {
+            // En móvil, eliminar el spotlight para ahorrar batería
+            spotlight.style.display = 'none';
+            // Asegurar que la tarjeta está centrada sin tilt
+            card.style.transform = 'scale(1) translateY(0)';
+        }
+    </script>
+
+</body>
+</html>
